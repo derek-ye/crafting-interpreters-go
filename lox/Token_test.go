@@ -1,6 +1,8 @@
-package main
+package lox
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestTokenCreation(t *testing.T) {
     tests := []struct {

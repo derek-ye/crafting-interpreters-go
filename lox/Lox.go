@@ -15,13 +15,10 @@ func (l Lox) Main(args []string) error {
 	if len(args) > 1 {
 		fmt.Println("Usage: go run . [script]")
 		os.Exit(64)
-	}
-	else if lens(args) == 1 {
+	} else if len(args) == 1 {
 		return l.runFile(args[0])
 	}
-	else {
-		return l.runPrompt()
-	}
+	return l.runPrompt()
 }
 
 func (l *Lox) runFile(path string) error {
@@ -57,12 +54,12 @@ func (l Lox) run(source string) {
 	}
 }
 
-func error(line int, message string) {
+func handleError(line int, message string) {
 	report(line, "", message)
 }
 
 func report(line int, where string, message string) {
-	fmt.Fprintln(os.Stderr, "[line " + line + "] Error" + where + ": " + message);
+	fmt.Fprintln(os.Stderr, "[line " + string(line) + "] Error" + where + ": " + message);
 }
 
 // Scanner functions ----------------------------------

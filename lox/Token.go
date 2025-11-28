@@ -1,7 +1,7 @@
-package token
+package lox
 
 type Token struct {
-	type TokenType
+	tokenType TokenType
 	lexeme string
 	literal any
 	line int
@@ -17,5 +17,5 @@ func NewToken(tokenType TokenType, lexeme string, literal any, line int) *Token 
 }
 
 func (t *Token) toString() string {
-	return t.type + " " + t.lexeme + " " + t.literal;
+	return t.tokenType + " " + t.lexeme + " " + t.literal;
 }
